@@ -1,0 +1,8 @@
+task,model,bias2,variance,expected_error,bias2_positives,variance_positives,examples_scored,B,unique_fraction
+nhanes_arthritis,Baseline,0.07101,3e-05,0.07104,0.85218,3e-05,1978,50,0.6324
+nhanes_arthritis,LogReg,0.06212,0.00214,0.06426,0.66345,0.00691,1978,50,0.6324
+nhanes_arthritis,DecisionTree,0.06366,0.01048,0.07414,0.68714,0.027,1978,50,0.6324
+nhanes_arthritis,KNN,0.06532,0.00237,0.06768,0.73958,0.00478,1978,50,0.6324
+nhanes_arthritis,NaiveBayes,0.83876,0.02367,0.86243,0.01373,0.01167,1978,50,0.6324
+nhanes_arthritis,RandomForest,0.06238,0.00083,0.06321,0.68765,0.00199,1978,50,0.6324
+nhanes_arthritis,BaggedTrees,0.06387,0.00362,0.06749,0.67046,0.00842,1978,50,0.6324
