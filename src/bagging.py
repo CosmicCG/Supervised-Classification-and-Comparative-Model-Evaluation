@@ -50,7 +50,7 @@ class BaggedTrees(ClassifierMixin, BaseEstimator):
         self.estimators_ = []
         oob_sum, oob_cnt, uniq = np.zeros(n), np.zeros(n), []
         while len(self.estimators_) < self.n_estimators:
-            idx = rng.integers(0, n, n)                 # bootstrap sample
+            idx = rng.integers(0, n, n)
             if np.unique(y[idx]).size < 2:              # need both classes to fit a tree
                 continue
             tree = DecisionTreeClassifier(max_depth=self.max_depth,
@@ -106,7 +106,7 @@ def bootstrap_bias_variance(make_model, X: pd.DataFrame, y: pd.Series, B: int = 
         uniq.append(in_bag.mean())
         b += 1
 
-    seen = (~np.isnan(P)).sum(axis=0) >= 2          # need 2+ predictions per example
+    seen = (~np.isnan(P)).sum(axis=0) >= 2
     Pm, ym = P[:, seen], y[seen]
     m = np.nanmean(Pm, axis=0)
     bias2 = (m - ym) ** 2

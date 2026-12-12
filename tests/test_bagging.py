@@ -21,7 +21,7 @@ bt = BaggedTrees(n_estimators=40, random_state=1).fit(X, y)
 assert abs(bt.unique_fraction_ - (1 - np.exp(-1))) < 0.01, bt.unique_fraction_
 p = bt.predict_proba(X)
 assert p.shape == (n, 2) and np.allclose(p.sum(1), 1) and set(bt.predict(X)) <= {0, 1}
-assert np.isfinite(bt.oob_proba_).mean() > 0.99  # almost every example is out of bag at least once
+assert np.isfinite(bt.oob_proba_).mean() > 0.99
 print(f"unique fraction {bt.unique_fraction_:.3f} (theory 0.632)  ok")
 
 # 2. the decomposition adds up: bias^2 + variance = expected error (noise taken as 0)
