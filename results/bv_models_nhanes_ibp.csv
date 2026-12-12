@@ -1,0 +1,8 @@
+task,model,bias2,variance,expected_error,bias2_positives,variance_positives,examples_scored,B,unique_fraction
+nhanes_ibp,Baseline,0.07686,4e-05,0.07689,0.84192,4e-05,1981,50,0.63358
+nhanes_ibp,LogReg,0.07368,0.00073,0.07442,0.76648,0.00136,1981,50,0.63358
+nhanes_ibp,DecisionTree,0.07573,0.00993,0.08566,0.7761,0.01548,1981,50,0.63358
+nhanes_ibp,KNN,0.07518,0.00305,0.07823,0.76349,0.00438,1981,50,0.63358
+nhanes_ibp,NaiveBayes,0.89063,0.00699,0.89762,0.00641,0.00278,1981,50,0.63358
+nhanes_ibp,RandomForest,0.07467,0.00106,0.07572,0.78128,0.00153,1981,50,0.63358
+nhanes_ibp,BaggedTrees,0.07648,0.00425,0.08073,0.75954,0.00639,1981,50,0.63358

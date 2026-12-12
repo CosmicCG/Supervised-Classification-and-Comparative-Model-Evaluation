@@ -7,7 +7,7 @@ Team: Mamoudou Balde, Donovan Okwonna
 ## Repository layout
 
 ```
-src/        data download + cleaning scripts
+src/        download, cleaning, models, evaluation, experiment runner
 tests/      synthetic-data checks for the cleaning logic
 results/    metric tables (CSV)
 figures/    PR curves, bias-variance curves, feature importance
@@ -25,7 +25,14 @@ python src/prep_nhanes.py            # -> data/processed/nhanes_young.csv
 python src/prep_vertebral.py         # -> data/processed/vertebral.csv
 python src/prep_brfss.py             # -> data/processed/brfss2024_young.csv (takes a few minutes)
 python tests/test_prep_synthetic.py  # optional: checks the cleaning logic on fake data
+python tests/test_bagging.py         # checks our own bagging + bias-variance code
+python src/run_experiments.py        # all models x all tasks -> results/ + figures/ (~5-15 min)
+python src/run_bias_variance.py      # bootstrap bias-variance (~2 min per task; BRFSS subsampled)
+python src/compare_datasets.py       # cross-dataset summary table + figure
 ```
+
+While developing, `python src/run_experiments.py --task nhanes_ibp` runs one task, and
+`--brfss-sample 40000` makes BRFSS runs faster.
 
 Each prep script prints row counts and class balance. Save that output, because it is the first table in your report.
 If a script prints `warning: column X not found`, CDC named that variable differently. Check the codebook link below and fix the name in the script.
@@ -65,9 +72,39 @@ BRFSS 2025 also uses `HAVARTH4`. To use it, run `--brfss-year 2025` / `--year 20
 4. **The vertebral dataset is not an arthritis dataset.** It has no age and the labels are hernia/spondylolisthesis. Frame it as "how do the models behave with n=310?"
 5. **Arthritis in BRFSS is self-reported** and includes gout, lupus, and fibromyalgia, not just inflammatory arthritis.
 
-## Next steps
+## Modelling (src/models.py, src/evaluate.py, src/run_experiments.py)
 
-- Shared model pipeline for LogReg, Decision Tree, KNN, Naive Bayes and Random Forest
-- Class imbalance: class weights vs. SMOTE
-- Metrics: precision, recall, F1, PR curves; train-vs-test scores and validation curves for bias-variance
-- Feature importance
+- The same preprocessing for every model: median impute + scale for numeric features, mode impute + one-hot for categorical ones.
+- Models:
+  - `Baseline`: always predicts the training prevalence. This is the "always say no" yardstick: about 92% accuracy, 0 recall, PR-AUC = prevalence.
+  - LogReg, DecisionTree (max_depth 6), KNN (k=25), GaussianNB, RandomForest (300 trees), from scikit-learn.
+  - `BaggedTrees`: **our own code** (`src/bagging.py`). 50 bootstrap samples, one tree per sample, probabilities averaged, out-of-bag bookkeeping. Only the single tree comes from scikit-learn.
+- Imbalance strategies: `none`, `class_weight="balanced"` (LogReg/Tree/RF/BaggedTrees), and `smote` (needs imbalanced-learn; applied to training data only).
+- Cut-off: every model is scored at the default 0.5 **and** at a cut-off that maximizes F1 on out-of-fold predictions of the **training** set (`*_tuned` columns). The test set never chooses the cut-off. With 7–10% positives, 0.5 leaves most models with recall near 0.
+- Leakage / reverse-causation checks: `nhanes_arthritis_no_nsaid` drops NSAID use (people with arthritis take NSAIDs because of it); `brfss_arthritis_with_walking` adds difficulty walking.
+- Outputs per task:
+  - `results/metrics_<task>.csv`: test accuracy, precision, recall, F1, TP/FP/FN/TN at 0.5 and at the tuned cut-off, PR-AUC, ROC-AUC, train PR-AUC, the train-test gap, and 5-fold CV for the small tasks
+  - `figures/pr_<task>.png`, `figures/roc_<task>.png`: precision-recall and ROC curves
+  - `figures/cm_<task>.png`: confusion matrices of the best plain model at 0.5 vs the tuned cut-off
+  - `figures/vc_tree_depth_<task>.png` (min_samples_leaf=1, so deep trees can overfit), `figures/vc_knn_k_<task>.png`: validation curves
+  - `results/importance_<task>.csv`, `figures/importance_<task>.png`: RF permutation importance plus LogReg coefficients
+
+## Bias-variance (src/bagging.py, src/run_bias_variance.py)
+
+Bootstrap estimate from the Oct 8 lecture, on the training split only. For B = 50 bootstrap samples we train a fresh model and predict the examples that sample left out (out of bag, about 36.8% each time). For each example x with predictions p_b(x):
+
+- main prediction m(x) = mean of p_b(x)
+- bias²(x) = (m(x) − y)²
+- variance(x) = mean of (p_b(x) − m(x))²
+- expected error = bias² + variance (noise taken as 0; squared error on the predicted probability, so the split is exact)
+
+Outputs: `results/bv_models_<task>.csv` + `figures/bv_models_<task>.png` (every model), and `results/bv_depth_<task>.csv` + `figures/bv_depth_<task>.png` (single tree vs our bagged trees as depth grows). `tests/test_bagging.py` checks that a bootstrap sample holds about 63.2% unique examples, that bias² + variance = error, and that bagging cuts a deep tree's variance.
+
+## Cross-dataset comparison (src/compare_datasets.py)
+
+`results/cross_dataset_summary.csv`: per task, the best model, lift over chance (PR-AUC ÷ prevalence), LogReg vs tree vs ensembles, train-test gaps, top-5 features and variance shares. `figures/cross_dataset_lift.png`: does the model ranking hold across datasets?
+
+## Report checklist
+
+- `report/predictions.md`: what we expected before running, and what surprised us
+- `report/AI_prompts.md`: every AI prompt that shaped code, analysis or writing (required)
