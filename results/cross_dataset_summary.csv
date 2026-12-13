@@ -1,6 +1,7 @@
 task,prevalence,best_model,best_pr_auc,best_lift,best_roc_auc,logreg_pr_auc,tree_pr_auc,bagged_pr_auc,rf_pr_auc,tree_gap,bagged_gap,rf_gap,top5_features,DecisionTree_variance_share,BaggedTrees_variance_share,LogReg_variance_share
-brfss_arthritis,0.098,RandomForest (none),0.38,3.89,0.81,0.378,0.328,,0.38,0.015,,0.28,"age_group, phys_unhealthy_days, depression, general_health, asthma",,,
+brfss_arthritis,0.098,RandomForest (none),0.38,3.89,0.81,0.378,0.328,0.345,0.38,0.015,0.578,0.28,"age_group, phys_unhealthy_days, depression, general_health, asthma",0.054,0.041,0.004
+brfss_arthritis_with_walking,0.098,RandomForest (none),0.396,4.06,0.814,0.392,0.347,0.37,0.396,0.01,0.551,0.268,"age_group, difficulty_walking, phys_unhealthy_days, depression, general_health",0.054,0.041,0.004
 nhanes_arthritis,0.077,LogReg (class_weight),0.325,4.21,0.763,0.325,0.193,0.26,0.269,0.24,0.718,0.518,"age, pain_wakes_at_night, race_eth, lumbar_flexion_cm, nsaid_ever",0.141,0.054,0.033
 nhanes_arthritis_no_nsaid,0.077,LogReg (class_weight),0.324,4.19,0.762,0.324,0.191,0.248,0.267,0.212,0.729,0.526,"age, race_eth, pain_wakes_at_night, lumbar_flexion_cm, n_pain_sites",,,
 nhanes_ibp,0.085,RandomForest (none),0.177,2.09,0.615,0.171,0.132,0.158,0.177,0.157,0.812,0.734,"heel_pain_2wk, ever_smoked, lumbar_flexion_cm, bmi, race_eth",0.116,0.053,0.01
-vertebral_abnormal,0.68,LogReg (class_weight),0.976,1.44,0.94,0.976,0.95,,0.97,0.026,,0.024,"degree_spondylolisthesis, pelvic_radius, pelvic_tilt, sacral_slope, pelvic_incidence",,,
+vertebral_abnormal,0.68,BaggedTrees (class_weight),0.979,1.44,0.956,0.976,0.95,0.979,0.975,0.026,0.019,0.024,"degree_spondylolisthesis, pelvic_radius, pelvic_tilt, sacral_slope, pelvic_incidence",0.199,0.093,0.03

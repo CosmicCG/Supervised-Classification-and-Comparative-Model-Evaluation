@@ -1,0 +1,8 @@
+task,model,bias2,variance,expected_error,bias2_positives,variance_positives,examples_scored,B,unique_fraction
+brfss_arthritis_with_walking,Baseline,0.08804,0.0,0.08805,0.81441,0.0,20000,50,0.63201
+brfss_arthritis_with_walking,LogReg,0.07263,0.00027,0.0729,0.59989,0.0009,20000,50,0.63201
+brfss_arthritis_with_walking,DecisionTree,0.07396,0.00422,0.07817,0.62283,0.01385,20000,50,0.63201
+brfss_arthritis_with_walking,KNN,0.07598,0.00283,0.07881,0.64762,0.0055,20000,50,0.63201
+brfss_arthritis_with_walking,NaiveBayes,0.14969,0.00533,0.15502,0.51912,0.00649,20000,50,0.63201
+brfss_arthritis_with_walking,RandomForest,0.07274,0.00051,0.07325,0.61233,0.00111,20000,50,0.63201
+brfss_arthritis_with_walking,BaggedTrees,0.07401,0.00314,0.07715,0.587,0.00682,20000,50,0.63201
