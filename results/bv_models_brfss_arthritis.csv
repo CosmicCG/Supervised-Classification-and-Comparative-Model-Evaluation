@@ -1,0 +1,8 @@
+task,model,bias2,variance,expected_error,bias2_positives,variance_positives,examples_scored,B,unique_fraction
+brfss_arthritis,Baseline,0.08804,0.0,0.08805,0.81441,0.0,20000,50,0.63201
+brfss_arthritis,LogReg,0.0735,0.00027,0.07377,0.60705,0.00088,20000,50,0.63201
+brfss_arthritis,DecisionTree,0.07512,0.00432,0.07944,0.63319,0.01245,20000,50,0.63201
+brfss_arthritis,KNN,0.07695,0.00285,0.0798,0.66121,0.00552,20000,50,0.63201
+brfss_arthritis,NaiveBayes,0.15025,0.00583,0.15608,0.53203,0.00715,20000,50,0.63201
+brfss_arthritis,RandomForest,0.07368,0.00053,0.07421,0.62148,0.00112,20000,50,0.63201
+brfss_arthritis,BaggedTrees,0.07492,0.00317,0.07809,0.59587,0.00675,20000,50,0.63201

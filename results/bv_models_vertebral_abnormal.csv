@@ -1,0 +1,8 @@
+task,model,bias2,variance,expected_error,bias2_positives,variance_positives,examples_scored,B,unique_fraction
+vertebral_abnormal,Baseline,0.22032,0.00067,0.22099,0.09899,0.00067,232,50,0.63397
+vertebral_abnormal,LogReg,0.10618,0.00327,0.10945,0.07122,0.00295,232,50,0.63397
+vertebral_abnormal,DecisionTree,0.11917,0.02966,0.14883,0.08478,0.01957,232,50,0.63397
+vertebral_abnormal,KNN,0.12554,0.00654,0.13208,0.08703,0.00575,232,50,0.63397
+vertebral_abnormal,NaiveBayes,0.1824,0.0036,0.18601,0.21011,0.00327,232,50,0.63397
+vertebral_abnormal,RandomForest,0.11411,0.00536,0.11947,0.06998,0.0041,232,50,0.63397
+vertebral_abnormal,BaggedTrees,0.11401,0.01168,0.12569,0.0767,0.0091,232,50,0.63397
