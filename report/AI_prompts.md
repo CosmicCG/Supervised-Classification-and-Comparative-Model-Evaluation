@@ -10,11 +10,11 @@ interpretation or writing.
 
 ## Prompts (Donovan)
 
-1. **Nov 21, 2026:** "this is our general project proposal help me start/do this project. lets start with getting the datasources and stuff" → Claude found the three datasets and wrote the download and cleaning scripts and tests.
-2. **Nov 21, 2026:** "okay i think all the data files are downloaded… whats next" → Claude wrote the first model pipeline (`models.py`, `evaluate.py`, `run_experiments.py`).
-3. **Dec 10, 2026:** "help me run and understand this project… the different models and predictions" → Claude wrote a step-by-step walkthrough script explaining the models and results.
-4. **Dec 11, 2026:** "Can you create an outline for the report" → Claude drafted the report outline we built the report from.
-5. **Dec 11, 2026:** "do i need smote and what are the benefits of having it/ fall offs" → Claude explained SMOTE's trade-offs, which shaped how we present it as one of three strategies.
+1. **Nov 21, 2026:** "This is our general project proposal we have created. Help me with starting this project. Lets start with getting the datasources and creating files to clean them" → Claude found the three datasets and wrote the download and cleaning scripts and tests.
+2. **Nov 21, 2026:** "Next lets work on the pipeline and create outlines for the scripts we need" → Claude helped write the first model pipeline (`models.py`, `evaluate.py`, `run_experiments.py`).
+3. **Dec 10, 2026:** "Help me fully understand the different models and predictions along with code that you added." → Claude wrote a step-by-step walkthrough script explaining the models and results.
+4. **Dec 11, 2026:** "Can you create an outline for the report using the professor guidelines." → Claude drafted the report outline we built the report from.
+5. **Dec 11, 2026:** "What does smote do and what are the benefits of having it/ trade offs" → Claude explained SMOTE's trade-offs, which shaped how we present it as one of three strategies.
 6. **Dec 13, 2026:** "My teammate updated the project can you tell me about the updates and if that's all we need" → Claude found that the BRFSS and vertebral results were out of date, so we reran them.
 7. **Dec 13, 2026:** "i already have a doc… look at it and see what i need to update" → Claude checked our report's numbers against the final results and listed corrections.
 8. **Dec 13, 2026:** "can you make this part clearer…" (Sections 3–9) → Claude suggested clearer wording, which we edited into the report.
