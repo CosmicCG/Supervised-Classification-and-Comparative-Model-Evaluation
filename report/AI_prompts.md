@@ -6,7 +6,7 @@ interpretation or writing.
 | Tool / model | Used for |
 |---|---|
 | Claude (Anthropic), used by Donovan | Data download and cleaning scripts, the first version of the model pipeline, debugging, checking results, and editing report sections |
-| Claude (Anthropic), used by Mamoudou | *Choosing the project idea, finding the datasets, the team email and proposal slide, reviewing the repo against the requirements, fixing bagging.py, and adding the bias–variance, baseline, tuned-threshold and leakage-check code* |
+| Claude (Anthropic), used by Mamoudou | Choosing the project idea, finding the datasets, the team email and proposal slide, reviewing the repo against the requirements, fixing bagging.py, and adding the bias–variance, baseline, tuned-threshold and leakage-check code |
 
 ## Prompts (Donovan)
 
