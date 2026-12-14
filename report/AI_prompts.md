@@ -11,7 +11,7 @@ interpretation or writing.
 ## Prompts (Donovan)
 
 1. **Nov 21, 2026:** "This is our general project proposal we have created. Help me with starting this project. Lets start with getting the datasources and creating files to clean them" → Claude found the three datasets and wrote the download and cleaning scripts and tests.
-2. **Nov 21, 2026:** "Next lets work on the pipeline and create outlines for the scripts we need" → Claude helped write the first model pipeline (`models.py`, `evaluate.py`, `run_experiments.py`).
+2. **Nov 21, 2026:** "Next lets work on the pipeline and create the scripts we need for the pipeline" → Claude helped write the first model pipeline (`models.py`, `evaluate.py`, `run_experiments.py`).
 3. **Dec 10, 2026:** "Help me fully understand the different models and predictions along with code that you added." → Claude wrote a step-by-step walkthrough script explaining the models and results.
 4. **Dec 11, 2026:** "Can you create an outline for the report using the professor guidelines." → Claude drafted the report outline we built the report from.
 5. **Dec 11, 2026:** "What does smote do and what are the benefits of having it/ trade offs" → Claude explained SMOTE's trade-offs, which shaped how we present it as one of three strategies.
