@@ -22,4 +22,12 @@ interpretation or writing.
 
 ## Prompts (Mamoudou)
 
-*(Mamoudou to fill in)*
+Oct 27, 2026: "focus on the mini project and the project guideline… find ideas… that he accentuated" → Claude summarised the professor's grading rules and suggested project ideas.
+Oct 27, 2026: "I need to propose ideas with my team… come up with good teams, good fit, like all the requirements" → Claude made an idea menu doc for the team.
+Nov 1, 2026: "let's talk about arthritis… is there a way… public data, do a deep study" → Claude found US prevalence figures and public datasets (NHANES, BRFSS, UCI Vertebral).
+Nov 1, 2026: "How should I describe that idea to my team" / "send him the idea as an email" → Claude drafted the team message and the email to the professor.
+Nov 2, 2026: "give me the slide" / "A simple powerpoint slide" → Claude made the one-slide proposal.
+Nov 26–28, 2026: "let's find the data", "give me the direction to identify the file in the website cdc", "check this one out" → Claude built cleaned NHANES files, gave CDC download steps, and checked that my CDC downloads matched.
+Dec 12, 2026: "check out this [repo]" → Claude reviewed the repo against the professor's requirements and listed gaps.
+Dec 12, 2026: "Claude Code, review my bagging.py implementation and compare it against the project requirements and starter code… make the necessary edits directly to bagging.py" → Claude Code reviewed and fixed bagging.py. It also worked on src/run_bias_variance.py, src/compare_datasets.py and tests/test_bagging.py, adding the baseline, the tuned cut-off, the ROC and confusion-matrix figures, and the leakage checks. I reviewed the changes and committed them myself.
+Dec 12–14, 2026: "check git hub repo and grade based on everything he said" / "Check report" → Claude graded the repo and report against the handout and listed fixes.
